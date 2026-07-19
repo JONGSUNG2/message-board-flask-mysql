@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 상세</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+
+</head>
+<body>
+
+<div class="card my-3">
+    <div class="card-header">
+        <h2 class="mb-0">제목: {{ post.title }}</h2>
+    </div>
+
+    <div class="card-body">
+        <div class="card-text" style="white-space: pre-line;">
+            내용: {{ post.content }}
+        </div>
+    </div>
+</div>
+
+
+
+
+<!--수정-->
+
+<a href="{{ url_for('post.update', post_id = post.id) }}" class="btn btn-primary">
+    수정하기
+</a>
+
+
+<a href="{{ url_for('post.list') }}" class="btn btn-dark">목록으로</a>
+
+<a href="{{ url_for('post.delete', post_id = post.id) }}" class = btn-close>삭제하기</a>
+
+
+</body>
+</html>

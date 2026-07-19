@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>수정하기</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body>
+
+
+<h1>게시물 수정</h1>
+<form action="{{ url_for('post.update', post_id = post.id) }}" method="post" class="my-3">
+    <div class="mb-3">
+        <label for="title" class="form-label">제목</label>
+        <input type="text" name="title" id="title" class="form-control" required value="{{ post.title }}">
+    </div>
+    <div class="mb-3">
+        <label for="content" class="form-label">내용</label>
+        <textarea name="content" id="content" cols="30" rows="10" class="form-control" required >{{ post.content }}</textarea>
+    </div>
+
+    <input type="submit" value="수정완료" class="btn btn-primary">
+</form>
+
+
+<a href="{{ url_for('post.detail', post_id = post.id) }}" class="btn btn-dark">
+    취소하기
+</a>
+
+
+</body>
+</html>

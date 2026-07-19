@@ -1,0 +1,10 @@
+h1{
+    color: green;
+    font-size: 50px;
+    text-align: center;
+}
+
+div{
+    width: 800px;
+    margin: 0 auto;
+}
